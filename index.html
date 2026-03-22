@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Renta en Simple - Consultora de Inversiones Inmobiliarias</title>
+    <link rel="icon" href="tu-icono.png" type="image/png">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-primary: #24353D;
+            --color-secondary: #708A98;
+            --color-white: #FFFFFF;
+            --color-light: #f5f7f8;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: var(--color-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: var(--color-primary);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            color: var(--color-white);
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .logo svg {
+            width: 40px;
+            height: 40px;
+            margin-right: 10px;
+            fill: var(--color-white);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-menu a {
+            color: var(--color-white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+
+        .nav-menu a:hover {
+            color: var(--color-secondary);
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: var(--color-primary);
+            min-width: 200px;
+            top: 100%;
+            margin-top: 0.5rem;
+            border-radius: 4px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+
+        .dropdown-content a {
+            padding: 0.75rem 1rem;
+            display: block;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .dropdown-content a:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .mobile-menu span {
+            width: 25px;
+            height: 3px;
+            background-color: var(--color-white);
+            margin: 3px 0;
+            transition: var(--transition);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 70px;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            color: var(--color-white);
+            padding: 6rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.05" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background-color: var(--color-white);
+            color: var(--color-primary);
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 700;
+            transition: var(--transition);
+            border: 2px solid var(--color-white);
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--color-white);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--color-white);
+            margin-left: 1rem;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--color-white);
+            color: var(--color-primary);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--color-secondary);
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* About Section */
+        .about {
+            background-color: var(--color-light);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            color: var(--color-primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text p {
+            color: var(--color-secondary);
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Benefits Section */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .benefit-card {
+            background-color: var(--color-white);
+            padding: 2.5rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: var(--transition);
+            border-bottom: 4px solid transparent;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-10px);
+            border-bottom-color: var(--color-secondary);
+        }
+
+        .benefit-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 1.5rem;
+            background-color: var(--color-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .benefit-icon svg {
+            width: 35px;
+            height: 35px;
+            fill: var(--color-white);
+        }
+
+        .benefit-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--color-primary);
+        }
+
+        .benefit-card p {
+            color: var(--color-secondary);
+            line-height: 1.6;
+        }
+
+        /* Projects Section */
+        .projects {
+            background-color: var(--color-primary);
+            color: var(--color-white);
+        }
+
+        .projects .section-title {
+            color: var(--color-white);
+        }
+
+        .projects-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 0.75rem 2rem;
+            background-color: transparent;
+            border: 2px solid var(--color-secondary);
+            color: var(--color-white);
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .tab-btn.active,
+        .tab-btn:hover {
+            background-color: var(--color-secondary);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background-color: var(--color-white);
+            border-radius: 10px;
+            overflow: hidden;
+            color: var(--color-primary);
+            transition: var(--transition);
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .project-image {
+            height: 250px;
+            background-color: var(--color-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-white);
+            font-size: 1.2rem;
+        }
+
+        .project-info {
+            padding: 2rem;
+        }
+
+        .project-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-info p {
+            color: var(--color-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .project-tag {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            border-radius: 3px;
+            font-size: 0.85rem;
+            margin-right: 0.5rem;
+        }
+
+        /* Steps Section */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .step-card {
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 1.5rem;
+        }
+
+        .step-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--color-primary);
+        }
+
+        .step-card p {
+            color: var(--color-secondary);
+        }
+
+        /* Financing Section */
+        .financing {
+            background-color: var(--color-light);
+        }
+
+        .financing-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .financing-card {
+            background-color: var(--color-white);
+            padding: 2.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .financing-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--color-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .financing-card ul {
+            list-style: none;
+            color: var(--color-secondary);
+        }
+
+        .financing-card ul li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .financing-card ul li:before {
+            content: '✓';
+            color: var(--color-primary);
+            font-weight: 700;
+        }
+
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            color: var(--color-white);
+            text-align: center;
+            padding: 6rem 2rem;
+        }
+
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+            border-color: #25D366;
+            color: var(--color-white);
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #128C7E;
+            border-color: #128C7E;
+        }
+
+        /* Opportunities Section */
+        .opportunities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .opportunity-card {
+            background-color: var(--color-white);
+            border: 2px solid var(--color-secondary);
+            border-radius: 10px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .opportunity-card:hover {
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            transform: scale(1.05);
+        }
+
+        .opportunity-card:hover h3,
+        .opportunity-card:hover p {
+            color: var(--color-white);
+        }
+
+        .opportunity-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--color-primary);
+        }
+
+        .opportunity-card p {
+            color: var(--color-secondary);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            padding: 3rem 2rem 1rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: var(--color-secondary);
+            text-decoration: none;
+            line-height: 1.8;
+        }
+
+        .footer-section a:hover {
+            color: var(--color-white);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: var(--color-secondary);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background-color: var(--color-primary);
+                width: 100%;
+                text-align: center;
+                transition: var(--transition);
+                padding: 2rem 0;
+                gap: 1.5rem;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .mobile-menu {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .btn-secondary {
+                margin-left: 0;
+                margin-top: 1rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 9v13h9v-9h2v9h9V9L12 2z"/>
+                </svg>
+                RENTA EN SIMPLE
+            </a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#top">Inicio</a></li>
+                <li class="dropdown">
+                    <a href="#proyectos">Proyectos ▼</a>
+                    <div class="dropdown-content">
+                        <a href="#nuevos">Nuevos</a>
+                        <a href="#seminuevos">Seminuevos</a>
+                        <a href="#usados">Usados</a>
+                    </div>
+                </li>
+                <li><a href="#paso-a-paso">Paso a Paso</a></li>
+                <li><a href="#financiamiento">Financiamiento</a></li>
+                <li><a href="#como-empiezo">Cómo empiezo</a></li>
+                <li><a href="#oportunidad">Oportunidad</a></li>
+            </ul>
+            <div class="mobile-menu" id="mobileMenu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="top">
+        <div class="hero-content">
+            <h1>INVIERTE EN BIENES RAÍCES CON EXPERTOS</h1>
+            <p>Te guiamos en cada paso del proceso de inversión inmobiliaria en Chile. Toma decisiones informadas y logra tu Renta en Simple.</p>
+            <a href="#como-empiezo" class="btn">Comenzar Ahora</a>
+            <a href="#proyectos" class="btn btn-secondary">Ver Proyectos</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="nosotros">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Sobre Nosotros</h3>
+                    <p>Renta en Simple es una consultora de inversiones especializada en bienes raíces en Chile. Nos dedicamos a proporcionar información valiosa sobre oportunidades de inversión.</p>
+                    <p>Guiamos a nuestros clientes a través del proceso de compra, beneficios, estrategias, regulaciones legales y tributarias, así como una selección de propiedades con verdadero potencial.</p>
+                    <p>Nuestro objetivo es empoderar a los inversores con las herramientas necesarias para tomar decisiones informadas y así lograr tener una Renta en Simple.</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600" alt="Edificios modernos">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits" id="beneficios">
+        <div class="container">
+            <h2 class="section-title">¿Por Qué Elegirnos?</h2>
+            <p class="section-subtitle">Te ofrecemos las mejores herramientas y acompañamiento para tu inversión inmobiliaria</p>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 2L2 7v15h20V7L12 2zm0 2.5L18.5 8 12 11.5 5.5 8 12 4.5zM4 9.5l7 3.5v7.5l-7-3.5V9.5zm9 11v-7.5l7-3.5v7.5l-7 3.5z"/></svg>
+                    </div>
+                    <h3>Proyectos Exclusivos</h3>
+                    <p>Acceso a las mejores oportunidades de inversión en propiedades nuevas, seminuevas y usadas con alta plusvalía.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+                    </div>
+                    <h3>Asesoría Especializada</h3>
+                    <p>Acompañamiento personalizado con expertos en inversiones inmobiliarias, regulaciones legales y tributarias.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                    </div>
+                    <h3>Proceso Simplificado</h3>
+                    <p>Te guiamos paso a paso en todo el proceso de compra, desde la búsqueda hasta la escrituración de tu propiedad.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <svg viewBox="0 0 24 24"><path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"/></svg>
+                    </div>
+                    <h3>Financiamiento Flexible</h3>
+                    <p>Te ayudamos a encontrar las mejores opciones de financiamiento adaptadas a tus necesidades y presupuesto.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                    </div>
+                    <h3>Red de Contactos</h3>
+                    <p>Acceso a nuestra red de profesionales: corredores, abogados, notarios y expertos en financiamiento.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>
+                    </div>
+                    <h3>Análisis de Mercado</h3>
+                    <p>Información actualizada sobre tendencias del mercado inmobiliario y proyecciones de rentabilidad.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects" id="proyectos">
+        <div class="container">
+            <h2 class="section-title">Nuestros Proyectos</h2>
+            <p class="section-subtitle">Encuentra la propiedad perfecta según tus necesidades de inversión</p>
+            
+            <div class="projects-tabs">
+                <button class="tab-btn active" data-tab="nuevos">Proyectos Nuevos</button>
+                <button class="tab-btn" data-tab="seminuevos">Seminuevos</button>
+                <button class="tab-btn" data-tab="usados">Usados</button>
+            </div>
+
+            <div class="projects-grid" id="projectsGrid">
+                <div class="project-card" data-category="nuevos">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=600" alt="Proyecto Nuevo" style="width:100%; height:100%; object-fit:cover;">
+                    </div>
+                    <div class="project-info">
+                        <span class="project-tag">Nuevo</span>
+                        <h3>Torre Premium Santiago</h3>
+                        <p>Departamentos desde 1 y 2 dormitorios en ubicación privilegiada. Excelentes condiciones de pago y alta plusvalía asegurada.</p>
+                        <p><strong>Desde UF 3.500</strong></p>
+                    </div>
+                </div>
+                <div class="project-card" data-category="nuevos">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600" alt="Proyecto Nuevo" style="width:100%; height:100%; object-fit:cover;">
+                    </div>
+                    <div class="project-info">
+                        <span class="project-tag">Nuevo</span>
+                        <h3>Residencial Costa Mar</h3>
+                        <p>Casas y departamentos frente al mar. Proyecto con excelentes áreas verdes y amenities de primer nivel.</p>
+                        <p><strong>Desde UF 4.200</strong></p>
+                    </div>
+                </div>
+                <div class="project-card" data-category="seminuevos">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600" alt="Proyecto Seminuevo" style="width:100%; height:100%; object-fit:cover;">
+                    </div>
+                    <div class="project-info">
+                        <span class="project-tag">Seminuevo</span>
+                        <h3>Edificio Las Condes</h3>
+                        <p>Departamentos de 3 dormitorios con menos de 5 años. Excelente estado de conservación y ubicación premium.</p>
+                        <p><strong>Desde UF 5.800</strong></p>
+                    </div>
+                </div>
+                <div class="project-card" data-category="seminuevos">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600" alt="Proyecto Seminuevo" style="width:100%; height:100%; object-fit:cover;">
+                    </div>
+                    <div class="project-info">
+                        <span class="project-tag">Seminuevo</span>
+                        <h3>Casa Providencia</h3>
+                        <p>Casa de 4 dormitorios en barrio residencial. Amplios espacios y cercana a transporte público.</p>
+                        <p><strong>Desde UF 7.500</strong></p>
+                    </div>
+                </div>
+                <div class="project-card" data-category="usados">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=600" alt="Proyecto Usado" style="width:100%; height:100%; object-fit:cover;">
+                    </div>
+                    <div class="project-info">
+                        <span class="project-tag">Usado</span>
+                        <h3>Departamento Ñuñoa</h3>
+                        <p>Departamento de 2 dormitorios en sector consolidado. Ideal para inversión o primera vivienda.</p>
+                        <p><strong>Desde UF 3.200</strong></p>
+                    </div>
+                </div>
+                <div class="project-card" data-category="usados">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600" alt="Proyecto Usado" style="width:100%; height:100%; object-fit:cover;">
+                    </div>
+                    <div class="project-info">
+                        <span class="project-tag">Usado</span>
+                        <h3>Casa La Florida</h3>
+                        <p>Casa de 3 dormitorios con jardín. Sector en plena plusvalía, cercana a colegios y servicios.</p>
+                        <p><strong>Desde UF 4.500</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Step by Step Section -->
+    <section class="steps" id="paso-a-paso">
+        <div class="container">
+            <h2 class="section-title">Paso a Paso</h2>
+            <p class="section-subtitle">Te acompañamos en cada etapa del proceso de inversión</p>
+            
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Asesoría Inicial</h3>
+                    <p>Evaluamos tu perfil de inversionista, objetivos y presupuesto disponible para encontrar las mejores opciones.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>Búsqueda</h3>
+                    <p>Seleccionamos propiedades que se ajusten a tus necesidades y te presentamos un análisis detallado de cada una.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>Visitas</h3>
+                    <p>Coordinamos visitas a las propiedades seleccionadas para que conozcas en detalle cada opción.</p>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h3>Negociación</h3>
+                    <p>Te asesoramos en la negociación del precio y condiciones de compra para obtener el mejor deal.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">5</div>
+                    <h3>Reserva</h3>
+                    <p>Preparamos la documentación necesaria y te guiamos en el proceso de reserva de la propiedad.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">6</div>
+                    <h3>Escrituración</h3>
+                    <p>Acompañamiento completo en el proceso legal, notaría y registro de la propiedad a tu nombre.</p>
+                </div>
+        </div>
+        </div>
+    </section>
+
+    <!-- Financing Section -->
+    <section class="financing" id="financiamiento">
+        <div class="container">
+            <h2 class="section-title">Financiamiento</h2>
+            <p class="section-subtitle">Conoce las diferentes opciones de financiamiento disponibles para tu inversión</p>
+            
+            <div class="financing-content">
+                <div class="financing-card">
+                    <h3>📋 Crédito Hipotecario</h3>
+                    <ul>
+                        <li>Hasta 80% del valor de la propiedad</li>
+                        <li>Plazos de hasta 30 años</li>
+                        <li>Tasas competitivas del mercado</li>
+                        <li>Financiamiento en UF o pesos</li>
+                        <li>Proceso pre-aprobación rápido</li>
+                        <li>Asesoría en elección de banco</li>
+                    </ul>
+                </div>
+                <div class="financing-card">
+                    <h3>💰 Financiamiento Directo</h3>
+                    <ul>
+                        <li>Pie desde 20% del valor</li>
+                        <li>Cuotas mensuales fijas</li>
+                        <li>Plazos flexibles hasta 10 años</li>
+                        <li>Sin intermediarios bancarios</li>
+                        <li>Aprobación más rápida</li>
+                        <li>Ideal para inversionistas extranjeros</li>
+                    </ul>
+                </div>
+                <div class="financing-card">
+                    <h3>🏦 Línea de Crédito</h3>
+                    <ul>
+                        <li>Disponible para múltiples propiedades</li>
+                        <li>Paga solo por lo que usas</li>
+                        <li>Tasa preferencial para clientes</li>
+                        <li>Flexibilidad de pago</li>
+                        <li>Renovable anualmente</li>
+                        <li>Perfecto para portafolios de inversión</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How to Start Section -->
+    <section class="cta" id="como-empiezo">
+        <div class="container">
+            <h2>¿Cómo Empiezo?</h2>
+            <p>Da el primer paso hacia tu inversión inmobiliaria. Estamos aquí para guiarte en todo el proceso.</p>
+            <div class="cta-buttons">
+                <a href="https://wa.me/569XXXXXXXX" class="btn btn-whatsapp" target="_blank">
+                    📱 Escríbenos por WhatsApp
+                </a>
+                <a href="#agenda" class="btn" onclick="app.scheduleMeeting()">
+                    📅 Agenda una Asesoría Online
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Opportunities Section -->
+    <section class="opportunities" id="oportunidad">
+        <div class="container">
+            <h2 class="section-title">Oportunidades de Inversión</h2>
+            <p class="section-subtitle">Descubre por qué el mercado inmobiliario chileno es una excelente opción de inversión</p>
+            
+            <div class="opportunities-grid">
+                <div class="opportunity-card">
+                    <h3>📈 Plusvalía Asegurada</h3>
+                    <p>El mercado inmobiliario chileno ha demostrado un crecimiento sostenido año tras año, especialmente en zonas de alta demanda.</p>
+                </div>
+                <div class="opportunity-card">
+                    <h3>🏘️ Demanda Constante</h3>
+                    <p>Chile presenta un déficit habitacional importante, garantizando una alta demanda de arriendo y venta de propiedades.</p>
+                </div>
+                <div class="opportunity-card">
+                    <h3>💵 Rentabilidad Atractiva</h3>
+                    <p>Obtén rentas mensuales estables con retornos que superan otras opciones de inversión tradicionales.</p>
+                </div>
+                <div class="opportunity-card">
+                    <h3>🛡️ Inversión Segura</h3>
+                    <p>Los bienes raíces son considerados una de las inversiones más seguras y estables a largo plazo.</p>
+                </div>
+                <div class="opportunity-card">
+                    <h3>🌎 Inversores Extranjeros</h3>
+                    <p>Chile ofrece facilidades y seguridad jurídica para inversionistas extranjeros que buscan diversificar su portafolio.</p>
+                </div>
+                <div class="opportunity-card">
+                    <h3>📊 Diversificación</h3>
+                    <p>Diversifica tus inversiones con diferentes tipos de propiedades: residenciales, comerciales, oficinas y más.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Renta en Simple</h3>
+                <p>Tu socio estratégico en inversiones inmobiliarias en Chile. Te acompañamos en cada paso del camino.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <p>📧 contacto@rentaensimple.cl</p>
+                <p>📱 +56 9 XXXX XXXX</p>
+                <p>📍 Santiago, Chile</p>
+            </div>
+            <div class="footer-section">
+                <h3>Enlaces Rápidos</h3>
+                <p><a href="#proyectos">Proyectos</a></p>
+                <p><a href="#paso-a-paso">Paso a Paso</a></p>
+                <p><a href="#financiamiento">Financiamiento</a></p>
+                <p><a href="#como-empiezo">Cómo Empezar</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>Síguenos</h3>
+                <p><a href="#">Facebook</a></p>
+                <p><a href="#">Instagram</a></p>
+                <p><a href="#">LinkedIn</a></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Renta en Simple. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Singleton Pattern
+        const app = (function() {
+            // Private variables
+            let currentTab = 'nuevos';
+            let isMenuOpen = false;
+
+            // Private methods
+            function init() {
+                setupEventListeners();
+                setupMobileMenu();
+                setupTabs();
+                setupSmoothScroll();
+                setupNavbarScroll();
+            }
+
+            function setupEventListeners() {
+                document.addEventListener('DOMContentLoaded', function() {
+                    console.log('Renta en Simple - Application initialized');
+                });
+            }
+
+            function setupMobileMenu() {
+                const mobileMenu = document.getElementById('mobileMenu');
+                const navMenu = document.getElementById('navMenu');
+
+                mobileMenu.addEventListener('click', function() {
+                    isMenuOpen = !isMenuOpen;
+                    navMenu.classList.toggle('active');
+                    
+                    // Animate hamburger
+                    const spans = mobileMenu.querySelectorAll('span');
+                    if (isMenuOpen) {
+                        spans[0].style.transform = 'rotate(-45deg) translate(-5px, 6px)';
+                        spans[1].style.opacity = '0';
+                        spans[2].style.transform = 'rotate(45deg) translate(-5px, -6px)';
+                    } else {
+                        spans[0].style.transform = 'none';
+                        spans[1].style.opacity = '1';
+                        spans[2].style.transform = 'none';
+                    }
+                });
+            }
+
+            function setupTabs() {
+                const tabButtons = document.querySelectorAll('.tab-btn');
+                const projectCards = document.querySelectorAll('.project-card');
+
+                tabButtons.forEach(button => {
+                    button.addEventListener('click', function() {
+                        // Remove active class from all buttons
+                        tabButtons.forEach(btn => btn.classList.remove('active'));
+                        // Add active class to clicked button
+                        this.classList.add('active');
+                        
+                        const category = this.getAttribute('data-tab');
+                        currentTab = category;
+                        
+                        // Filter projects
+                        projectCards.forEach(card => {
+                            const cardCategory = card.getAttribute('data-category');
+                            if (cardCategory === category) {
+                                card.style.display = 'block';
+                                card.style.animation = 'fadeIn 0.5s ease';
+                            } else {
+                                card.style.display = 'none';
+                            }
+                        });
+                    });
+                });
+            }
+
+            function setupSmoothScroll() {
+                document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                    anchor.addEventListener('click', function(e) {
+                        const href = this.getAttribute('href');
+                        if (href !== '#' && href.length > 1) {
+                            e.preventDefault();
+                            const target = document.querySelector(href);
+                            if (target) {
+                                target.scrollIntoView({
+                                    behavior: 'smooth',
+                                    block: 'start'
+                                });
+                                
+                                // Close mobile menu if open
+                                if (isMenuOpen) {
+                                    document.getElementById('mobileMenu').click();
+                                }
+                            }
+                        }
+                    });
+                });
+            }
+
+            function setupNavbarScroll() {
+                const navbar = document.getElementById('navbar');
+                let lastScroll = 0;
+
+                window.addEventListener('scroll', function() {
+                    const currentScroll = window.pageYOffset;
+                    
+                    if (currentScroll > 100) {
+                        navbar.style.boxShadow = '0 2px 20px rgba(0,0,0,0.2)';
+                    } else {
+                        navbar.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+                    }
+                    
+                    lastScroll = currentScroll;
+                });
+            }
+
+            // Public methods
+            function scheduleMeeting() {
+                const meetingData = {
+                    date: new Date().toISOString(),
+                    type: 'online',
+                    status: 'pending'
+                };
+                
+                // Here you would typically open a modal or redirect to a scheduling page
+                alert('Te redirigiremos a nuestro sistema de agendamiento. Pronto podrás reservar tu asesoría online gratuita.');
+                
+                // In a real implementation:
+                // window.open('https://calendly.com/rentaensimple', '_blank');
+                
+                return meetingData;
+            }
+
+            function filterProjects(category) {
+                currentTab = category;
+                const projectCards = document.querySelectorAll('.project-card');
+                
+                projectCards.forEach(card => {
+                    const cardCategory = card.getAttribute('data-category');
+                    if (cardCategory === category) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            }
+
+            function getCurrentTab() {
+                return currentTab;
+            }
+
+            // Return public API
+            return {
+                init: init,
+                scheduleMeeting: scheduleMeeting,
+                filterProjects: filterProjects,
+                getCurrentTab: getCurrentTab
+            };
+        })();
+
+        // Initialize application
+        document.addEventListener('DOMContentLoaded', function() {
+            app.init();
+        });
+
+        // Add CSS animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(20px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
